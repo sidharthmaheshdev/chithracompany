@@ -23,7 +23,7 @@ button { font: inherit; color: inherit; }
 .paper-grain { pointer-events: none; position: fixed; inset: 0; z-index: 5; opacity: .12; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); mix-blend-mode: multiply; }
 .wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
 .site-header { display:flex; align-items:center; justify-content:space-between; min-height:88px; border-bottom:1px solid var(--line); position:relative; z-index:2; }
-.wordmark { font-family: var(--display); font-size: 21px; letter-spacing: -.8px; }
+.wordmark { display:inline-flex; align-items:center; width:205px; flex:0 0 auto; line-height:0; }\n.wordmark img { display:block; width:100%; height:auto; mix-blend-mode:multiply; }
 .wordmark span, h2 span { color: var(--rust); }
 nav { display:flex; gap:30px; font-size:10px; letter-spacing:1.3px; }
 nav a, .header-contact, .text-link, .footer-links a { transition: opacity .2s ease; }
@@ -89,7 +89,7 @@ h2 { font: clamp(36px, 5vw, 58px)/1.05 var(--display); margin:0; letter-spacing:
 .card-corner { position:absolute; bottom:14px; right:17px; font-size:8px; letter-spacing:1px; color:var(--muted); }
 footer { border-top:1px solid var(--line); background:rgba(67,53,39,.055); }
 .footer-main { display:flex; justify-content:space-between; gap:30px; padding-block:55px 48px; }
-.footer-wordmark { font-size:26px; }
+.footer-wordmark { width:235px; }
 .footer-main p { font-size:11px; line-height:1.8; color:var(--muted); }
 .footer-links { display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
 .footer-links .eyebrow { margin:0 0 5px; }
@@ -103,7 +103,7 @@ footer { border-top:1px solid var(--line); background:rgba(67,53,39,.055); }
 @media (max-width:760px) {
   .wrap { width:min(100% - 36px, 560px); }
   .site-header { min-height:72px; flex-wrap:wrap; gap:10px; padding-block:13px; }
-  .wordmark { font-size:18px; }
+  .wordmark { width:165px; }\n  .footer-wordmark { width:205px; }
   nav { order:3; width:100%; justify-content:space-between; gap:10px; font-size:8px; }
   .header-contact { font-size:8px; }
   .hero { min-height:0; grid-template-columns:1fr; gap:48px; padding-block:65px 80px; }
