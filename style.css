@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap');
-
 :root {
   --paper: #e9e1d3;
   --paper-light: #f1eadf;
@@ -7,15 +5,15 @@
   --muted: #6f6254;
   --line: rgba(52, 43, 34, .48);
   --rust: #8b4e38;
-  --type: "Courier Prime", "Courier New", monospace;
-  --display: "Special Elite", "Courier New", monospace;
+  --type: "Poppins", "Noto Sans Malayalam", "Noto Sans Kannada", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Poppins", "Noto Sans Malayalam", "Noto Sans Kannada", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0; color: var(--ink); background-color: var(--paper);
-  background-image: linear-gradient(rgba(255,255,255,.10), rgba(95,71,45,.035)), url("assets/paper-texture.jpg");
-  background-size: auto, 900px auto; background-repeat: repeat;
+  background-image: linear-gradient(rgba(255,255,255,.10), rgba(95,71,45,.035)), url("assets/paper-texture-hq.jpg");
+  background-size: auto, 700px 700px; background-repeat: repeat; /* 1400px seamless tile shown at 700px = crisp on retina */
   font-family: var(--type); line-height: 1.55;
 }
 a { color: inherit; text-decoration: none; }
@@ -23,7 +21,8 @@ button { font: inherit; color: inherit; }
 .paper-grain { pointer-events: none; position: fixed; inset: 0; z-index: 5; opacity: .12; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); mix-blend-mode: multiply; }
 .wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
 .site-header { display:flex; align-items:center; justify-content:space-between; min-height:88px; border-bottom:1px solid var(--line); position:relative; z-index:2; }
-.wordmark { display:inline-flex; align-items:center; width:205px; flex:0 0 auto; line-height:0; }\n.wordmark img { display:block; width:100%; height:auto; mix-blend-mode:multiply; }
+.wordmark { display:inline-flex; align-items:center; width:160px; flex:0 0 auto; line-height:0; }
+.wordmark img { display:block; width:100%; height:auto; mix-blend-mode:multiply; }
 .wordmark span, h2 span { color: var(--rust); }
 nav { display:flex; gap:30px; font-size:10px; letter-spacing:1.3px; }
 nav a, .header-contact, .text-link, .footer-links a { transition: opacity .2s ease; }
@@ -89,7 +88,7 @@ h2 { font: clamp(36px, 5vw, 58px)/1.05 var(--display); margin:0; letter-spacing:
 .card-corner { position:absolute; bottom:14px; right:17px; font-size:8px; letter-spacing:1px; color:var(--muted); }
 footer { border-top:1px solid var(--line); background:rgba(67,53,39,.055); }
 .footer-main { display:flex; justify-content:space-between; gap:30px; padding-block:55px 48px; }
-.footer-wordmark { width:235px; }
+.footer-wordmark { width:240px; }
 .footer-main p { font-size:11px; line-height:1.8; color:var(--muted); }
 .footer-links { display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
 .footer-links .eyebrow { margin:0 0 5px; }
@@ -100,14 +99,118 @@ footer { border-top:1px solid var(--line); background:rgba(67,53,39,.055); }
 .lightbox img { display:block; max-width:100%; max-height:78vh; object-fit:contain; }
 .lightbox p { font:14px var(--display); margin:12px 0 0; }
 .lightbox-close { position:absolute; right:7px; top:2px; border:0; background:transparent; font-size:28px; cursor:pointer; }
+/* ---------- Polish layer ---------- */
+html, body { overflow-x: clip; }
+::selection { background: var(--rust); color: var(--paper-light); }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+h1, h2 { text-wrap: balance; }
+
+/* legibility: lift the smallest type */
+nav, .header-contact, .text-link, .footer-links a { font-size: 12px; }
+.eyebrow { font-size: 11.5px; }
+.hero-index, .strip-inner, .gallery-footnote, .art-number { font-size: 11px; }
+.hero-art figcaption, .art-caption small, .card-corner, .footer-bottom { font-size: 10px; }
+.stamp span { font-size: 8.5px; }
+.button-link { font-size: 11.5px; }
+.section-aside, .footer-main p { font-size: 12.5px; }
+.about-copy, .commission-card > p:not(.eyebrow) { font-size: 14.5px; }
+.hero-intro { font-size: 15.5px; }
+
+/* nav + links: animated underline instead of fading */
+nav a, .footer-links a { position: relative; padding-bottom: 4px; }
+nav a::after { content:""; position:absolute; left:0; bottom:0; height:1px; width:100%; background:var(--ink); transform:scaleX(0); transform-origin:left; transition:transform .3s ease; }
+nav a:hover::after, nav a:focus-visible::after { transform: scaleX(1); }
+nav a:hover, .footer-links a:hover { opacity: 1; }
+.footer-links a:hover { border-bottom-color: var(--rust); color: var(--rust); }
+.header-contact:hover, .text-link:hover { opacity: 1; color: var(--rust); border-bottom-color: var(--rust); }
+
+/* sticky, softly frosted header */
+.site-header { position: sticky; top: 0; z-index: 10; background: rgba(233,225,211,.88); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+section[id], footer[id], main[id] { scroll-margin-top: 90px; }
+
+/* keyboard focus */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
+.lightbox-close:focus-visible { outline-offset: 0; }
+
+/* hero details */
+.hero-art { transition: transform .5s ease; }
+.hero-art:hover { transform: rotate(0.6deg) translateY(-4px); }
+.pencil-note { right: -40px; white-space: nowrap; }
+.tape::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(90deg, transparent 0 3px, rgba(255,255,255,.12) 3px 4px); }
+
+/* gallery: smoother lift, image warms from grey on hover */
+.artwork img { transition: filter .4s ease; }
+.artwork:hover img, .artwork:focus-visible img { filter: grayscale(.55) sepia(.18); }
+
+/* button: ink-fill with arrow nudge */
+.button-link span { transition: transform .2s ease; }
+.button-link:hover span { transform: translate(3px,-3px); }
+
+/* lightbox */
+.lightbox { border-radius: 2px; }
+.lightbox[open] { animation: lb-in .25s ease; }
+@keyframes lb-in { from { opacity:0; transform: translateY(10px) scale(.98); } to { opacity:1; transform:none; } }
+.lightbox-close { width:40px; height:40px; right:4px; top:4px; line-height:1; z-index:1; background:rgba(238,231,220,.85); border-radius:50%; transition: color .2s; }
+.lightbox-close:hover { color: var(--rust); }
+.lightbox p { font-size: 15px; text-align: center; }
+
+/* the logo as the centrepiece: typed onto the page, one struck letter at a time */
+.hero { grid-template-columns: 1.2fr .8fr; }
+.hero-logo { position:relative; width:min(100%, 620px); aspect-ratio:1400 / 492; margin:0 0 34px; mix-blend-mode:multiply; }
+/* each glyph is a transparent ink-on-paper PNG (assets/logo-ink), positioned by % within the logo box */
+.hero-logo .glyph {
+  position:absolute; display:block; height:auto; max-width:none; user-select:none; -webkit-user-drag:none;
+  opacity:var(--o); transform:rotate(var(--r));
+  transform-box:fill-box; transform-origin:center;       /* each key strikes slightly off-true, like real type */
+  animation: key-strike .32s cubic-bezier(.2,.8,.3,1) calc(.35s + var(--n) * .19s) both;
+}
+.hero-logo .glyph:nth-child(n+9) { animation-delay: calc(.65s + var(--n) * .19s); }  /* carriage return before line two */
+@keyframes key-strike {
+  0%   { opacity:0; transform:rotate(var(--r)) translateY(-2px) scale(1.05); }
+  40%  { opacity:1; transform:rotate(var(--r)) scale(1.012); }              /* heavy first impression */
+  100% { opacity:var(--o); transform:rotate(var(--r)); }
+}
+.hero h1 { font-size: clamp(26px, 3.2vw, 40px); letter-spacing:-1px; line-height:1.1; }
+.hero-sub { margin-top: 12px; }
+
+
+/* typewriter tagline (letters added by script.js) */
+.ch { opacity:0; }
+.ch.on { opacity:1; }
+.caret { display:inline-block; width:.5em; height:.85em; margin-left:2px; vertical-align:-.08em; background:var(--rust); animation: caret-blink 1s steps(1) infinite; transition: opacity .6s ease; }
+.hero-sub .caret { width:.55em; height:.8em; }
+.caret.done { opacity:0; animation:none; }
+@keyframes caret-blink { 50% { opacity:0; } }
+
+/* gentle entrance */
+@keyframes rise { from { opacity:0; transform: translateY(14px); } to { opacity:1; transform:none; } }
+.hero-copy > * { animation: rise .7s ease both; }
+.hero-copy > *:nth-child(2) { animation-delay: .08s; }
+.hero-copy > *:nth-child(3) { animation-delay: .16s; }
+.hero-copy > *:nth-child(4) { animation-delay: .24s; }
+.hero-copy > *:nth-child(5) { animation-delay: .32s; }
+.hero-copy > *:nth-child(6) { animation-delay: .4s; }
+
 @media (max-width:760px) {
   .wrap { width:min(100% - 36px, 560px); }
+  nav, .header-contact { font-size: 10.5px; }
+  .hero-index { display: none; }
+  .pencil-note { right: -8px; bottom: 60px; }
+  .strip-inner span { font-size: 9px !important; }
+  .strip-inner p { font-size: 13px !important; }
+  .footer-main { flex-direction: column; }
+  .footer-bottom { font-size: 9px !important; }
+  .art-caption b { font-size: 13px !important; }
+  .art-caption small { font-size: 9px !important; }
+  .about-copy, .commission-card > p:not(.eyebrow) { font-size: 14px; }
   .site-header { min-height:72px; flex-wrap:wrap; gap:10px; padding-block:13px; }
-  .wordmark { width:165px; }\n  .footer-wordmark { width:205px; }
+  .wordmark { width:130px; }
+  .footer-wordmark { width:190px; }
   nav { order:3; width:100%; justify-content:space-between; gap:10px; font-size:8px; }
   .header-contact { font-size:8px; }
   .hero { min-height:0; grid-template-columns:1fr; gap:48px; padding-block:65px 80px; }
-  .hero h1 { font-size:clamp(48px, 13vw, 70px); }
+  .hero h1 { font-size:clamp(26px, 8vw, 36px); }
+  .hero-logo { margin-bottom:22px; }
   .hero-art { width:min(78%,340px); }
   .hero-art img { max-height:430px; }
   .hero-index { bottom:18px; font-size:8px; }
@@ -137,4 +240,294 @@ footer { border-top:1px solid var(--line); background:rgba(67,53,39,.055); }
   .footer-main { padding-block:40px; }
   .footer-bottom { flex-wrap:wrap; padding-block:15px; font-size:7px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *, *::before, *::after { transition:none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *, *::before, *::after { transition:none !important; animation:none !important; } }
+
+/* ---------- Larger type for older readers (keep this block last) ---------- */
+nav, .header-contact, .text-link, .footer-links a { font-size: 14px; }
+nav { gap: 34px; }
+.eyebrow { font-size: 13.5px; }
+.hero h1 { font-size: clamp(30px, 3.6vw, 46px); }
+.hero-sub { font-size: 22px; }
+.hero-intro { font-size: 18px; line-height: 1.75; }
+.hero-index, .strip-inner, .gallery-footnote, .art-number { font-size: 13px; }
+.strip-inner p { font-size: 19px; }
+.hero-art figcaption, .art-caption small, .card-corner, .footer-bottom { font-size: 12px; }
+.pencil-note { font-size: 19px; }
+.section-aside, .footer-main p { font-size: 15px; }
+.art-caption b { font-size: 18px; }
+.about-copy { font-size: 17px; line-height: 1.85; max-width: 520px; }
+.signature { font-size: 17px; }
+.stamp { width: 165px; height: 165px; }
+.stamp span { font-size: 10px; }
+.stamp b { font-size: 25px; }
+.commission-card > p:not(.eyebrow) { font-size: 17px; line-height: 1.8; }
+.button-link { font-size: 14px; padding: 16px 24px; }
+.button-link span { font-size: 17px; }
+.footer-links { gap: 14px; }
+.lightbox p { font-size: 17px; }
+
+@media (max-width: 760px) {
+  nav, .header-contact, .text-link, .footer-links a { font-size: 12.5px; }
+  nav { gap: 8px; }
+  .eyebrow { font-size: 12.5px; }
+  .hero h1 { font-size: clamp(28px, 8.5vw, 38px); }
+  .hero-sub { font-size: 19px; }
+  .hero-intro { font-size: 16.5px; }
+  .strip-inner span { font-size: 11px !important; }
+  .strip-inner p { font-size: 15px !important; }
+  .section-aside, .footer-main p { font-size: 14px; }
+  .art-number { font-size: 11px; }
+  .art-caption b { font-size: 15px !important; }
+  .art-caption small { font-size: 11px !important; }
+  .gallery-footnote { font-size: 12px; }
+  .about-copy, .commission-card > p:not(.eyebrow) { font-size: 16px; }
+  .stamp { width: 128px; height: 128px; }
+  .stamp span { font-size: 8.5px; }
+  .stamp b { font-size: 19px; }
+  .button-link { font-size: 13px; }
+  .pencil-note { font-size: 15px; }
+  .hero-art figcaption { font-size: 10.5px; }
+  .footer-bottom { font-size: 11px !important; }
+}
+
+/* fixes for the larger type */
+.hero { padding-bottom: 150px; }
+.hero-index { bottom: 26px; }
+.about-grid { grid-template-columns: .5fr 1.5fr auto; }
+.about-grid h2 { font-size: clamp(40px, 5vw, 62px); }
+.stamp { width: 150px; height: 150px; }
+@media (max-width: 760px) {
+  .hero { padding-bottom: 130px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-grid h2 { font-size: clamp(38px, 10vw, 52px); }
+  .stamp { width: 128px; height: 128px; }
+}
+
+/* ---------- Header: part of the paper, not a floating box ---------- */
+.paper-grain { z-index: 30; }                       /* grain now covers the header too */
+.site-header { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; isolation: isolate; }
+.site-header::before {                              /* full-bleed bar, same paper as the page; only shown once scrolled */
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%);
+  background-color: var(--paper);
+  background-image: linear-gradient(rgba(255,255,255,.10), rgba(95,71,45,.035)), url("assets/paper-texture-hq.jpg");
+  background-size: auto, 700px 700px;
+  opacity: 0; box-shadow: 0 0 0 rgba(43,34,25,0); transition: opacity .3s ease, box-shadow .3s ease;
+}
+.site-header.scrolled::before { opacity: 1; box-shadow: 0 7px 20px -6px rgba(43,34,25,.22); }
+.site-header { border-bottom-color: rgba(52,43,34,.32); }
+
+/* ---------- Header in typewriter type ---------- */
+nav a, .header-contact { font-family: var(--display); letter-spacing: .9px; }   /* Special Elite: the worn typewriter face */
+@media (max-width: 760px) { nav a, .header-contact { letter-spacing: .4px; } }
+
+/* ---------- One typeface: Poppins, the logo font (keep this block last) ---------- */
+body { font-weight: 400; letter-spacing: 0; }
+
+/* headings: the heavy logo weight */
+h1, h2, .hero h1, .about-grid h2, .commission-card h2 { font-weight: 800; letter-spacing: -.025em; line-height: 1.04; }
+.hero h1 { letter-spacing: -.02em; line-height: 1.08; }
+.stamp b { font-weight: 800; letter-spacing: 0; line-height: 1; }
+
+/* display-ish lines */
+.hero-sub, .strip-inner p, .signature, .pencil-note, .lightbox p { font-weight: 500; letter-spacing: 0; }
+.art-caption b { font-weight: 600; letter-spacing: 0; }
+
+/* small uppercase labels: medium weight keeps them crisp */
+nav a, .header-contact, .text-link, .button-link, .eyebrow, .hero-index, .gallery-footnote, .art-number,
+.art-caption small, .hero-art figcaption, .card-corner, .footer-links a, .footer-bottom, .strip-inner span, .stamp span {
+  font-weight: 500;
+}
+nav a, .header-contact { letter-spacing: 1.2px; }
+
+/* Poppins is a little wider than a typical sans, so keep reading sizes to keep them easy on the eyes */
+.hero-sub { font-size: 24px; }
+.hero-intro { font-size: 20px; line-height: 1.6; }
+.about-copy { font-size: 19px; line-height: 1.7; max-width: 540px; }
+.commission-card > p:not(.eyebrow) { font-size: 19px; line-height: 1.65; }
+.section-aside, .footer-main p { font-size: 16.5px; line-height: 1.6; }
+.strip-inner p { font-size: 21px; }
+.art-caption b { font-size: 20px; }
+.signature { font-size: 18px; }
+.pencil-note { font-size: 21px; }
+.lightbox p { font-size: 18px; }
+nav a, .header-contact, .text-link, .footer-links a { font-size: 14.5px; }
+.eyebrow { font-size: 14px; }
+.button-link { font-size: 14.5px; }
+.hero-index, .gallery-footnote, .strip-inner, .art-number { font-size: 13.5px; }
+.hero-art figcaption, .art-caption small, .card-corner, .footer-bottom { font-size: 12.5px; }
+.stamp span { font-size: 10px; }
+h2 { font-size: clamp(38px, 5vw, 60px); }
+.about-grid h2 { font-size: clamp(40px, 5vw, 62px); }
+.commission-card h2 { font-size: clamp(42px, 6vw, 70px); }
+.hero h1 { font-size: clamp(30px, 3.6vw, 46px); }
+
+@media (max-width: 760px) {
+  .hero-sub { font-size: 21px; }
+  .hero-intro { font-size: 18px; }
+  .about-copy, .commission-card > p:not(.eyebrow) { font-size: 17px; }
+  .section-aside, .footer-main p { font-size: 15px; }
+  .strip-inner p { font-size: 16px !important; }
+  .art-caption b { font-size: 16px !important; }
+  nav a, .header-contact, .text-link, .footer-links a { font-size: 13px; letter-spacing: .6px; }
+  .eyebrow { font-size: 13px; }
+  .pencil-note { font-size: 16px; }
+  .hero h1 { font-size: clamp(28px, 8.5vw, 38px); }
+  .about-grid h2 { font-size: clamp(38px, 10vw, 52px); }
+  .stamp b { font-size: 19px; }
+}
+
+/* Poppins tuning (wider than Outfit): slightly smaller reading sizes, Bold headings like the logo */
+h1, h2, .hero h1, .about-grid h2, .commission-card h2 { font-weight: 700; letter-spacing: -.03em; line-height: 1.08; }
+.stamp b { font-weight: 700; }
+.hero-sub { font-size: 21px; }
+.hero-intro { font-size: 18px; }
+.about-copy, .commission-card > p:not(.eyebrow) { font-size: 17.5px; line-height: 1.7; }
+.section-aside, .footer-main p { font-size: 15px; }
+.strip-inner p { font-size: 19px; }
+.art-caption b { font-size: 18px; }
+.signature { font-size: 17px; }
+.pencil-note { font-size: 19px; }
+nav a, .header-contact, .text-link, .footer-links a, .button-link { font-size: 13.5px; }
+.eyebrow { font-size: 13px; }
+.hero-index, .gallery-footnote, .strip-inner span, .art-number { font-size: 12.5px; }
+.hero-art figcaption, .art-caption small, .card-corner, .footer-bottom { font-size: 11.5px; }
+h2 { font-size: clamp(34px, 4.6vw, 54px); }
+.about-grid h2 { font-size: clamp(36px, 4.6vw, 56px); }
+.commission-card h2 { font-size: clamp(38px, 5.4vw, 62px); }
+.hero h1 { font-size: clamp(28px, 3.3vw, 42px); }
+@media (max-width: 760px) {
+  .hero-sub { font-size: 19px; }
+  .hero-intro { font-size: 16.5px; }
+  .about-copy, .commission-card > p:not(.eyebrow) { font-size: 16px; }
+  .section-aside, .footer-main p { font-size: 14px; }
+  .strip-inner p { font-size: 15px !important; }
+  .art-caption b { font-size: 15px !important; }
+  nav a, .header-contact, .text-link, .footer-links a { font-size: 12px; letter-spacing: .4px; }
+  .eyebrow { font-size: 12px; }
+  .pencil-note { font-size: 15px; }
+  .hero h1 { font-size: clamp(26px, 8vw, 36px); }
+  .about-grid h2 { font-size: clamp(34px, 9.5vw, 48px); }
+}
+
+/* "Some things are worth taking time over." is set as inked type (assets/heading-note.png), sized in em so it scales with the h2 */
+.ink-heading { line-height: 0; }
+.ink-heading img { display: block; width: 8.3833em; height: auto; max-width: calc(100% + .4em); margin: -.2em; user-select: none; }
+
+/* ---------- Inked-type headings (images in assets/ink-text; sized in em so they scale with the element's font-size) ---------- */
+.ink-heading { display: flow-root; line-height: 0; }
+.ink-heading img { display: block; height: auto; max-width: calc(100% + .4em); margin: -.2em; user-select: none; }
+.ink-center img { margin-left: auto; margin-right: auto; }
+
+.ink-line { display: block; position: relative; margin: -.2em; max-width: calc(100% + .4em); line-height: 0; }
+.ink-line img { display: block; width: 100%; height: auto; user-select: none; }
+.ink-stack { display: flex; flex-direction: column; align-items: flex-start; line-height: 0; }   /* flex: stacked negative margins must not collapse */
+.hero-sub { display: flow-root; line-height: 0; }
+
+/* typed-ink reveal: lines start empty (only if JS runs and motion is allowed) and are uncovered letter by letter */
+@media (prefers-reduced-motion: no-preference) { .js .ink-line { --reveal: 0; } }
+.ink-line img { clip-path: inset(0 calc((1 - var(--reveal, 1)) * 100%) 0 0); }
+.ink-line .caret { position: absolute; top: var(--ct); height: var(--chh); width: .3em; margin: 0; left: calc(var(--reveal, 0) * 100% + .03em); vertical-align: baseline; }
+
+/* ---------- Hero: a big drawing resting on the desk; only its lower-left part is in view ---------- */
+/* The figure fills the hero's right side and bleeds to the viewport edge. Its top edge is clipped (the sheet runs up under the header). */
+.hero-art.desk { position: absolute; top: 0; bottom: 70px; left: 59%; right: calc(50% - 50vw); width: auto; margin: 0; padding: 0; background: none; box-shadow: none; transform: none; justify-self: auto; z-index: 1; clip-path: inset(0 0 -90px -80px); }
+.hero-art.desk:hover { transform: none; }
+.desk img { max-height: none; filter: none; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.desk .smudge { position: absolute; display: block; mix-blend-mode: multiply; z-index: 0; }
+.desk .prop { position: absolute; display: block; height: auto; filter: drop-shadow(1px 3px 2.5px rgba(30,22,14,.42)) drop-shadow(0 7px 9px rgba(30,22,14,.16)); }
+
+/* the sheet: the whole drawing, scaled up, rotated slightly clockwise, anchored at its bottom-left corner.
+   Real drawing-paper stock (assets/sheet-paper.jpg) lit from the upper left: light falloff, bevelled edges, a matching cast shadow. */
+.sheet {
+  position: absolute; left: 0; bottom: 112px; width: min(150%, 1120px); padding: 34px 34px 26px; z-index: 2;
+  transform-origin: 0 100%; transform: rotate(3.4deg); transition: transform .5s ease;
+  background: url("assets/sheet-paper.jpg") 0 0 / 1100px 1100px, #f4f0e6;
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255,255,255,.85),
+    inset -1px -1px 0 rgba(120,100,75,.20),
+    0 0 0 .5px rgba(90,75,55,.28),
+    1px 2px 2px rgba(35,26,18,.30),
+    7px 12px 16px -5px rgba(35,26,18,.30),
+    22px 36px 46px -14px rgba(35,26,18,.30);
+}
+.sheet::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(120% 90% at 8% 4%, rgba(255,255,255,.45), rgba(255,255,255,0) 60%),
+    linear-gradient(115deg, rgba(255,255,255,0) 28%, rgba(255,255,255,.16) 44%, rgba(255,255,255,0) 60%),
+    linear-gradient(135deg, rgba(255,255,255,0) 40%, rgba(70,55,38,.16) 100%); }
+.sheet::after { content: ""; position: absolute; left: 0; bottom: 0; width: 130px; height: 130px; pointer-events: none; z-index: 3; background: linear-gradient(45deg, rgba(60,48,36,.16), rgba(255,255,255,0) 56%); }  /* the lifted corner */
+.sheet > * { position: relative; z-index: 1; }
+.desk:hover .sheet { transform: rotate(2.6deg); }
+.sheet-window { aspect-ratio: 1059 / 1536; overflow: hidden; background: #cfc8bb; box-shadow: inset 1px 1px 3px rgba(0,0,0,.4), inset -1px -1px 0 rgba(255,255,255,.35); }
+.sheet-window::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,0) 38%, rgba(30,22,14,.20)); }   /* same light falls across the drawing */
+.sheet-window .portrait { position: static; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.sheet figcaption { display: flex; justify-content: space-between; gap: 8px; padding-top: 14px; font-size: 12px; letter-spacing: 1px; color: #66594c; }
+/* charcoal dust & smudges (multiply, so the paper grain shows through) */
+.hero-art.desk .smudge-a { width: 104%; left: -26%; bottom: -9%; transform: rotate(4deg); opacity: .95; }
+.hero-art.desk .smudge-c { width: 56%; left: -20%; top: 5%; opacity: .9; }
+.hero-art.desk .smudge-b { width: 24%; left: -17%; top: 47%; transform: rotate(-14deg); opacity: .85; }
+.hero-art.desk .smudge-d { width: 16%; left: 33%; bottom: 7%; transform: rotate(40deg); opacity: .6; z-index: 3; }   /* a thumbprint on the sheet's margin */
+
+/* one black blade-sharpened charcoal pencil (white barcode + "CC") resting by the sheet's lower-left corner */
+/* the pencil is a pre-rendered image: its lighting and cast shadow are baked for rotate(-8deg) and the upper-left light, so keep this rotation and no drop-shadow */
+.hero-art.desk .prop-pencil { width: 88%; left: -3%; bottom: -1%; transform: rotate(-8deg); z-index: 5; filter: none; }.hero-art.desk .pencil-note { left: 36%; bottom: -26px; top: auto; right: auto; transform: rotate(-3deg); z-index: 6; }
+
+@media (max-width: 760px) {
+  /* Phone: same orientation as desktop (moved left, tilted slightly clockwise, bottom-left corner first), but shown all the way up to the
+     drawing's top edge. The sheet is scaled up so only its right side runs off the screen; the pencil keeps its desktop proportion to the sheet. */
+  .hero { padding-bottom: 64px; }
+  .hero-art.desk { position: relative; left: auto; right: auto; top: auto; bottom: auto; width: 100vw; margin: 28px 0 0 calc(50% - 50vw); height: auto; padding: 22px 0 120px; clip-path: none; border: 0; }
+  .hero-art.desk .sheet { position: relative; left: auto; bottom: auto; width: 120%; margin: 0 0 0 4%; padding: 18px 18px 14px; transform-origin: 0 100%; transform: rotate(3.4deg); }
+  .hero-art.desk:hover .sheet { transform: rotate(2.6deg); }
+  .sheet::after { width: 80px; height: 80px; }
+  .sheet figcaption { font-size: 10px; padding-top: 9px; }
+  .sheet figcaption span:last-child { display: none; }   /* the right-hand caption sits off-screen on a phone */
+  .hero-art.desk .prop-pencil { width: 70%; left: 2%; bottom: 14px; }
+  .hero-art.desk .pencil-note { left: 40%; bottom: -26px; }
+  .hero-art.desk .smudge-a { width: 100%; left: -6%; top: auto; bottom: -3%; }
+  .hero-art.desk .smudge-c { width: 62%; left: 40%; top: auto; bottom: 1%; opacity: .75; }
+  .hero-art.desk .smudge-b { width: 24%; left: auto; right: -2%; top: auto; bottom: 20%; }
+}
+@media (max-width: 760px) {
+  .strip-inner { flex-direction: column; justify-content: center; gap: 4px; padding-block: 14px; text-align: center; }
+}
+
+/* room under the desk scene so the tools never touch the strip below */
+@media (min-width: 761px) { .hero { padding-bottom: 200px; } }
+
+/* ---------- Desktop: content column sits further left (less dead space on the left) ---------- */
+:root { --wrap-w: min(1280px, calc(100vw - 64px)); --wrap-ml: max(32px, calc((100vw - 1280px) / 2 - 44px)); }
+@media (min-width: 761px) {
+  .wrap { width: var(--wrap-w); margin-left: var(--wrap-ml); margin-right: auto; }
+  .site-header::before { left: calc(var(--wrap-ml) * -1); transform: none; }                       /* full-bleed bar still spans the whole screen */
+  .hero-art.desk { right: calc(-1 * (100vw - var(--wrap-ml) - var(--wrap-w))); }                    /* drawing still bleeds to the screen's right edge */
+}
+
+/* ---------- Language switcher (next to "Say hello") ---------- */
+.header-actions { display: flex; align-items: center; gap: 22px; flex: 0 0 auto; }
+.lang { position: relative; }
+.lang-btn { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px 7px 9px; background: transparent; border: 1px solid var(--line); color: var(--ink); font: 500 12.5px/1 var(--type); letter-spacing: 1.2px; cursor: pointer; transition: background .2s, border-color .2s; }
+.lang-btn:hover, .lang-btn[aria-expanded="true"] { background: rgba(255,255,255,.38); border-color: var(--ink); }
+.lang-btn svg { flex: none; }
+.lang-caret { transition: transform .2s ease; }
+.lang-btn[aria-expanded="true"] .lang-caret { transform: rotate(180deg); }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 10px); min-width: 180px; padding: 6px; z-index: 60;
+  background: url("assets/sheet-paper.jpg") 0 0 / 900px 900px, #f5f0e5; border: 1px solid var(--line);
+  box-shadow: 0 14px 30px -10px rgba(43,34,25,.35), 0 2px 4px rgba(43,34,25,.14); }
+.lang-menu[hidden] { display: none; }
+.lang-menu button { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 10px 12px; background: none; border: 0; text-align: left; font: 500 15px/1.25 var(--type); color: var(--ink); cursor: pointer; }
+.lang-menu button:hover, .lang-menu button:focus-visible { background: rgba(139,78,56,.10); outline: none; }
+.lang-menu button[aria-selected="true"] { color: var(--rust); }
+.lang-menu button[aria-selected="true"]::after { content: "✓"; font-size: 13px; }
+
+/* Indic scripts: letter-spacing would break conjuncts, so switch it off outside English */
+html:not([lang="en"]) body *, html:not([lang="en"]) .lang-btn { letter-spacing: 0 !important; }
+
+@media (max-width: 760px) {
+  .header-actions { gap: 12px; }
+  .lang-btn { padding: 6px 8px; font-size: 11.5px; gap: 6px; }
+  .lang-menu { min-width: 168px; }
+}
+
+/* long translated headings must shrink to the column, never stretch it */
+.hero-copy { min-width: 0; }

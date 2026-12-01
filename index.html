@@ -2,106 +2,141 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e9e1d3">
   <meta name="description" content="Chithracompany — commissioned graphite portraits, made with skill and time.">
   <title>Chithracompany — Art made with skill and time</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="paper-grain" aria-hidden="true"></div>
   <header class="site-header wrap">
-    <a class="wordmark" href="#top" aria-label="Chithracompany home"><img src="assets/chithracompany-logo.png" alt="Chithracompany — ചിത്ത്രകമ്പനി"></a>
+    <a class="wordmark" href="#top" aria-label="Chithracompany home" data-i18n-attr="aria-label:a11y.home"><img src="assets/chithracompany-logo-ink-en.png" alt="Chithracompany" width="520" height="201" data-logo-img data-i18n-alt="logo.aria"></a>
     <nav aria-label="Main navigation">
-      <a href="#work">THE WORK</a>
-      <a href="#about">OUR NOTE</a>
-      <a href="#commissions">COMMISSIONS</a>
+      <a href="#work" data-i18n="nav.work">THE WORK</a>
+      <a href="#about" data-i18n="nav.about">OUR NOTE</a>
+      <a href="#commissions" data-i18n="nav.commissions">COMMISSIONS</a>
     </nav>
-    <a class="header-contact" href="#contact">SAY HELLO ↗</a>
+    <div class="header-actions">
+      <div class="lang" id="lang">
+        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="langMenu" aria-label="Language" data-i18n-attr="aria-label:a11y.lang"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 5.8 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.8-4-9s1.4-6.4 4-9z"/></svg><span class="lang-cur">EN</span><svg class="lang-caret" viewBox="0 0 10 6" width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+        <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language" hidden>
+          <button type="button" role="option" lang="en" data-lang="en" aria-selected="true">English</button>
+          <button type="button" role="option" lang="ml" data-lang="ml" aria-selected="false">മലയാളം</button>
+          <button type="button" role="option" lang="kn" data-lang="kn" aria-selected="false">ಕನ್ನಡ</button>
+          <button type="button" role="option" lang="hi" data-lang="hi" aria-selected="false">हिन्दी</button>
+        </div>
+      </div>
+      <a class="header-contact" href="#contact" data-i18n="header.contact">SAY HELLO ↗</a>
+    </div>
   </header>
 
   <main id="top">
     <section class="hero wrap">
       <div class="hero-copy">
-        <p class="eyebrow">A SMALL ART STUDIO · KERALA, INDIA</p>
-        <h1>Art made with<br>skill and time.</h1>
-        <p class="hero-sub">Hence, valuable and timeless.</p>
+        <p class="eyebrow" data-i18n="hero.eyebrow">A SMALL ART STUDIO · KERALA, INDIA</p>
+        <div class="hero-logo" role="img" aria-label="Chithracompany" data-i18n-attr="aria-label:logo.aria" data-fh="541" style="aspect-ratio:1400 / 541">
+          <img class="glyph" src="assets/logo-ink/g00.png" alt="" style="--n:0;--r:-0.5deg;--o:0.96;left:0.0%;top:12.385%;width:17.214%">
+          <img class="glyph" src="assets/logo-ink/g01.png" alt="" style="--n:1;--r:0.4deg;--o:0.9;left:16.0%;top:2.588%;width:16.5%">
+          <img class="glyph" src="assets/logo-ink/g02.png" alt="" style="--n:2;--r:-0.3deg;--o:0.97;left:32.071%;top:14.233%;width:6.714%">
+          <img class="glyph" src="assets/logo-ink/g03.png" alt="" style="--n:3;--r:0.6deg;--o:0.88;left:31.857%;top:0%;width:7.286%">
+          <img class="glyph" src="assets/logo-ink/g04.png" alt="" style="--n:4;--r:-0.4deg;--o:0.94;left:37.571%;top:5.176%;width:11.714%">
+          <img class="glyph" src="assets/logo-ink/g05.png" alt="" style="--n:5;--r:0.3deg;--o:0.91;left:48.571%;top:2.588%;width:16.571%">
+          <img class="glyph" src="assets/logo-ink/g06.png" alt="" style="--n:6;--r:-0.6deg;--o:0.97;left:64.786%;top:13.863%;width:11.357%">
+          <img class="glyph" src="assets/logo-ink/g07.png" alt="" style="--n:7;--r:0.4deg;--o:0.93;left:74.0%;top:13.309%;width:17.357%">
+          <img class="glyph" src="assets/logo-ink/logo-en-00.png" alt="" style="--n:8;--r:-0.3deg;--o:0.95;left:2.929%;top:55.083%;width:12.5%">
+          <img class="glyph" src="assets/logo-ink/logo-en-01.png" alt="" style="--n:9;--r:0.5deg;--o:0.89;left:14.214%;top:55.083%;width:13.143%">
+          <img class="glyph" src="assets/logo-ink/logo-en-02.png" alt="" style="--n:10;--r:-0.4deg;--o:0.96;left:26.571%;top:55.083%;width:20.071%">
+          <img class="glyph" src="assets/logo-ink/logo-en-03.png" alt="" style="--n:11;--r:0.3deg;--o:0.92;left:46.357%;top:55.083%;width:13.357%">
+          <img class="glyph" src="assets/logo-ink/logo-en-04.png" alt="" style="--n:12;--r:-0.5deg;--o:0.94;left:58.357%;top:55.083%;width:13.429%">
+          <img class="glyph" src="assets/logo-ink/logo-en-05.png" alt="" style="--n:13;--r:0.4deg;--o:0.9;left:71.571%;top:55.083%;width:13%">
+          <img class="glyph" src="assets/logo-ink/logo-en-06.png" alt="" style="--n:14;--r:-0.3deg;--o:0.97;left:83.286%;top:55.268%;width:14.357%">
+        </div>
+        <h1 class="ink-stack"><span class="ink-line" data-ink="h1a" style="width:7.3438em;--ct:0.26em;--chh:0.78em" data-edges="0.1279,0.182,0.2332,0.2582,0.3981,0.4862,0.5744,0.654,0.679,0.7926,0.8289,0.8802,0.9683"><img src="assets/ink-text/hero-h1-1.png" width="705" height="144" alt="Art made with"></span><span class="ink-line" data-ink="h1b" style="width:7.1979em;--ct:0.26em;--chh:0.78em" data-edges="0.1052,0.1871,0.2242,0.2613,0.2984,0.3239,0.4138,0.5037,0.5936,0.6191,0.6713,0.7084,0.8511,0.9324,0.9673"><img src="assets/ink-text/hero-h1-2.png" width="691" height="144" alt="skill and time."></span></h1>
+        <p class="hero-sub"><span class="ink-line" data-ink="sub" style="width:15.5938em;--ct:0.26em;--chh:0.78em" data-edges="0.0584,0.098,0.1401,0.1787,0.2182,0.2328,0.2493,0.2864,0.33,0.347,0.3886,0.4322,0.4758,0.4928,0.5324,0.5489,0.5925,0.6346,0.6782,0.6947,0.7187,0.7363,0.8034,0.843,0.86,0.8996,0.9337,0.9677,0.9833"><img src="assets/ink-text/hero-sub.png" width="998" height="96" alt="Hence, valuable and timeless."></span></p>
         <div class="rule-dot"><span></span><i></i><span></span></div>
-        <p class="hero-intro">Hand-drawn portraits, made slowly<br>and made to mean something.</p>
-        <a class="text-link" href="#work">TURN THROUGH OUR WORK <b>↓</b></a>
+        <p class="hero-intro" data-i18n="hero.intro">Hand-drawn portraits, made slowly<br>and made to mean something.</p>
+        <a class="text-link" href="#work" data-i18n="hero.cta">TURN THROUGH OUR WORK <b>↓</b></a>
       </div>
-      <figure class="hero-art">
-        <span class="tape tape-top"></span>
-        <img src="assets/portrait-01.jpg" alt="Detailed graphite pencil portrait of a smiling man">
-        <figcaption><span>PLATE NO. 001</span><span>GRAPHITE ON PAPER</span></figcaption>
-        <span class="pencil-note">made by hand ↗</span>
+      <figure class="hero-art desk">
+        <img class="smudge smudge-a" src="assets/props/smudge-a.png" alt="" aria-hidden="true">
+        <img class="smudge smudge-c" src="assets/props/smudge-c.png" alt="" aria-hidden="true">
+        <img class="smudge smudge-b" src="assets/props/smudge-b.png" alt="" aria-hidden="true">
+        <div class="sheet">
+          <div class="sheet-window"><img class="portrait" src="assets/portrait-04.jpg" alt="Graphite pencil portrait of a smiling woman with long straight hair" data-i18n-alt="hero.alt"></div>
+          <figcaption><span data-i18n="sheet.plate">PLATE NO. 001</span><span data-i18n="sheet.medium">GRAPHITE ON PAPER</span></figcaption>
+          <img class="smudge smudge-d" src="assets/props/smudge-b.png" alt="" aria-hidden="true">
+        </div>
+        <img class="prop prop-pencil" src="assets/props/charcoal-pencil.png" width="1700" height="300" alt="" aria-hidden="true">
+        <span class="pencil-note" data-i18n="hero.note">made by hand ↗</span>
       </figure>
-      <div class="hero-index">AN INDEPENDENT<br>ART PRACTICE<br><span>ISSUE Nº 01 / 2026</span></div>
+      <div class="hero-index" data-i18n="hero.index">AN INDEPENDENT<br>ART PRACTICE<br><span>ISSUE Nº 01 / 2026</span></div>
     </section>
 
     <section class="intro-strip">
       <div class="wrap strip-inner">
         <span>CHITHRACOMPANY</span>
-        <p>Not made in a hurry. Not made twice.</p>
-        <span>EST. WITH CARE</span>
+        <p data-i18n="strip.mid">Not made in a hurry. Not made twice.</p>
+        <span data-i18n="strip.est">EST. WITH CARE</span>
       </div>
     </section>
 
     <section class="work-section wrap" id="work">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">A FEW THINGS WE HAVE MADE</p>
-          <h2>The portrait files<span>.</span></h2>
+          <p class="eyebrow" data-i18n="work.eyebrow">A FEW THINGS WE HAVE MADE</p>
+          <h2 class="ink-heading"><img data-ink="portfolio" src="assets/ink-text/portfolio-title.png" width="1027" height="180" style="width:8.5583em" alt="The portrait files."></h2>
         </div>
-        <p class="section-aside">A collection of commissioned<br>graphite portraits.</p>
+        <p class="section-aside" data-i18n="work.aside">A collection of commissioned <br>graphite portraits.</p>
       </div>
 
       <div class="gallery">
-        <button class="artwork artwork-tall" data-full="assets/portrait-01.jpg" data-title="Portrait study 001" aria-label="Enlarge portrait study 001">
-          <span class="art-number">NO. 001</span>
-          <img src="assets/portrait-01.jpg" alt="Graphite portrait study of a smiling man">
-          <span class="art-caption"><b>Portrait study 001</b><small>GRAPHITE · 2026</small></span>
+        <button class="artwork artwork-tall" data-full="assets/portrait-01.jpg" data-title="Portrait study 001" aria-label="Enlarge portrait study 001" data-n="001" data-i18n-attr="aria-label:art.enlarge;data-title:art.title">
+          <span class="art-number" data-i18n="art.no">NO. 001</span>
+          <img src="assets/portrait-01.jpg" alt="Graphite portrait study of a smiling man" data-i18n-alt="art.alt1">
+          <span class="art-caption"><b data-i18n="art.title">Portrait study 001</b><small data-i18n="art.med26">GRAPHITE · 2026</small></span>
         </button>
-        <button class="artwork artwork-offset" data-full="assets/portrait-02.jpg" data-title="Portrait study 002" aria-label="Enlarge portrait study 002">
-          <span class="art-number">NO. 002</span>
-          <img src="assets/portrait-02.jpg" alt="Graphite portrait of a smiling woman with curly hair">
-          <span class="art-caption"><b>Portrait study 002</b><small>GRAPHITE · 2026</small></span>
+        <button class="artwork artwork-offset" data-full="assets/portrait-02.jpg" data-title="Portrait study 002" aria-label="Enlarge portrait study 002" data-n="002" data-i18n-attr="aria-label:art.enlarge;data-title:art.title">
+          <span class="art-number" data-i18n="art.no">NO. 002</span>
+          <img src="assets/portrait-02.jpg" alt="Graphite portrait of a smiling woman with curly hair" data-i18n-alt="art.alt2">
+          <span class="art-caption"><b data-i18n="art.title">Portrait study 002</b><small data-i18n="art.med26">GRAPHITE · 2026</small></span>
         </button>
-        <button class="artwork artwork-framed" data-full="assets/portrait-03.jpg" data-title="Portrait study 003" aria-label="Enlarge portrait study 003">
-          <span class="art-number">NO. 003</span>
-          <img src="assets/portrait-03.jpg" alt="Framed graphite portrait of a woman">
-          <span class="art-caption"><b>Portrait study 003</b><small>GRAPHITE · FRAMED</small></span>
+        <button class="artwork artwork-framed" data-full="assets/portrait-03.jpg" data-title="Portrait study 003" aria-label="Enlarge portrait study 003" data-n="003" data-i18n-attr="aria-label:art.enlarge;data-title:art.title">
+          <span class="art-number" data-i18n="art.no">NO. 003</span>
+          <img src="assets/portrait-03.jpg" alt="Framed graphite portrait of a woman" data-i18n-alt="art.alt3">
+          <span class="art-caption"><b data-i18n="art.title">Portrait study 003</b><small data-i18n="art.medframed">GRAPHITE · FRAMED</small></span>
         </button>
-        <button class="artwork artwork-last" data-full="assets/portrait-04.jpg" data-title="Portrait study 004" aria-label="Enlarge portrait study 004">
-          <span class="art-number">NO. 004</span>
-          <img src="assets/portrait-04.jpg" alt="Graphite portrait of a woman with long straight hair">
-          <span class="art-caption"><b>Portrait study 004</b><small>GRAPHITE · 2026</small></span>
+        <button class="artwork artwork-last" data-full="assets/portrait-04.jpg" data-title="Portrait study 004" aria-label="Enlarge portrait study 004" data-n="004" data-i18n-attr="aria-label:art.enlarge;data-title:art.title">
+          <span class="art-number" data-i18n="art.no">NO. 004</span>
+          <img src="assets/portrait-04.jpg" alt="Graphite portrait of a woman with long straight hair" data-i18n-alt="art.alt4">
+          <span class="art-caption"><b data-i18n="art.title">Portrait study 004</b><small data-i18n="art.med26">GRAPHITE · 2026</small></span>
         </button>
       </div>
-      <p class="gallery-footnote">FOUR STUDIES, EACH DRAWN ONE MARK AT A TIME. <span>↗</span></p>
+      <p class="gallery-footnote" data-i18n="work.footnote">FOUR STUDIES, EACH DRAWN ONE MARK AT A TIME. <span>↗</span></p>
     </section>
 
     <section class="about-section" id="about">
       <div class="wrap about-grid">
-        <p class="eyebrow">A NOTE FROM THE STUDIO</p>
+        <p class="eyebrow" data-i18n="about.eyebrow">A NOTE FROM THE STUDIO</p>
         <div>
-          <h2>Some things are<br>worth taking<br><em>time over.</em></h2>
-          <p class="about-copy">At Chithracompany, we turn familiar faces and meaningful moments into hand-drawn portraits. Every line, shade and detail is made with patience — because the things we keep close deserve that kind of care.</p>
-          <span class="signature">— the people at chithracompany</span>
+          <h2 class="ink-heading"><img data-ink="note" style="width:8.3833em" src="assets/heading-note.png" width="1006" height="439" alt="Some things are worth taking time over."></h2>
+          <p class="about-copy" data-i18n="about.copy">At Chithracompany, we turn familiar faces and meaningful moments into hand-drawn portraits. Every line, shade and detail is made with patience — because the things we keep close deserve that kind of care.</p>
+          <span class="signature" data-i18n="about.sig">— the people at chithracompany</span>
         </div>
-        <div class="stamp" aria-label="Made with skill and time stamp"><span>MADE WITH</span><b>SKILL<br>& TIME</b><span>CHITHRACOMPANY · INDIA</span></div>
+        <div class="stamp" aria-label="Made with skill and time stamp" data-i18n-attr="aria-label:stamp.aria" data-i18n="stamp.html"><span>MADE WITH</span><b>SKILL<br>& TIME</b><span>CHITHRACOMPANY · INDIA</span></div>
       </div>
     </section>
 
     <section class="commission-section wrap" id="commissions">
       <div class="commission-card">
-        <p class="eyebrow">THE NEXT PAGE COULD BE YOURS</p>
-        <h2>Have someone<br>in mind?</h2>
-        <p>Tell us the story. Share a photograph.<br>We'll take it from there, one pencil mark at a time.</p>
-        <a class="button-link" href="#contact">ASK ABOUT A PORTRAIT <span>↗</span></a>
+        <p class="eyebrow" data-i18n="commission.eyebrow">THE NEXT PAGE COULD BE YOURS</p>
+        <h2 class="ink-heading ink-center"><img data-ink="commission" src="assets/ink-text/commission-title.png" width="930" height="309" style="width:7.75em" alt="Have someone in mind?"></h2>
+        <p data-i18n="commission.copy">Tell us the story. Share a photograph. <br>We'll take it from there, one pencil mark at a time.</p>
+        <a class="button-link" href="#contact" data-i18n="commission.button">ASK ABOUT A PORTRAIT <span>↗</span></a>
         <span class="card-corner">CC / 001</span>
       </div>
     </section>
@@ -110,28 +145,29 @@
   <footer id="contact">
     <div class="wrap footer-main">
       <div>
-        <a class="wordmark footer-wordmark" href="#top" aria-label="Chithracompany home"><img src="assets/chithracompany-logo.png" alt="Chithracompany — ചിത്ത്രകമ്പനി"></a>
-        <p>Art made with skill and time.<br>Hence, valuable and timeless.</p>
+        <a class="wordmark footer-wordmark" href="#top" aria-label="Chithracompany home" data-i18n-attr="aria-label:a11y.home"><img src="assets/chithracompany-logo-ink-en.png" alt="Chithracompany" data-logo-img data-i18n-alt="logo.aria"></a>
+        <p data-i18n="footer.tag">Art made with skill and time.<br>Hence, valuable and timeless.</p>
       </div>
       <div class="footer-links">
-        <span class="eyebrow">FIND US / WRITE TO US</span>
+        <span class="eyebrow" data-i18n="footer.find">FIND US / WRITE TO US</span>
         <a href="https://www.instagram.com/chithracompany/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
-        <a href="https://wa.me/919526107529" target="_blank" rel="noopener">SIDHARTH · WHATSAPP ↗</a>
-        <a href="https://wa.me/916238804372" target="_blank" rel="noopener">GAUTHAM · WHATSAPP ↗</a>
+        <a href="https://wa.me/919526107529" target="_blank" rel="noopener" data-i18n="footer.sidharth">SIDHARTH · WHATSAPP ↗</a>
+        <a href="https://wa.me/916238804372" target="_blank" rel="noopener" data-i18n="footer.gautham">GAUTHAM · WHATSAPP ↗</a>
       </div>
     </div>
     <div class="wrap footer-bottom">
       <span>© <span id="year">2026</span> CHITHRACOMPANY</span>
-      <span>MADE SLOWLY, IN KERALA.</span>
-      <a href="#top">BACK TO TOP ↑</a>
+      <span data-i18n="footer.made">MADE SLOWLY, IN KERALA.</span>
+      <a href="#top" data-i18n="footer.top">BACK TO TOP ↑</a>
     </div>
   </footer>
 
   <dialog class="lightbox" id="lightbox">
-    <button class="lightbox-close" aria-label="Close image">×</button>
+    <button class="lightbox-close" aria-label="Close image" data-i18n-attr="aria-label:lightbox.close">×</button>
     <img src="" alt="">
     <p></p>
   </dialog>
+  <script src="i18n.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
