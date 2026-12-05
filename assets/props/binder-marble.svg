@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420">
+  <!-- The black-and-white marbled paper that lever-arch files are covered in.
+       Cloudy noise is pushed through a banded tone curve, so mid values become pale veins in a dark ground;
+       a fine grain on top keeps it from looking printed. Tiles seamlessly (stitchTiles). -->
+  <filter id="marble" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.013 0.019" numOctaves="5" seed="12" stitchTiles="stitch" result="cloud"/>
+    <feColorMatrix in="cloud" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="grey"/>
+    <feComponentTransfer in="grey" result="veins">
+      <feFuncR type="table" tableValues="0.10 0.10 0.12 0.62 0.16 0.11 0.78 0.20 0.12 0.66 0.14 0.10 0.10"/>
+      <feFuncG type="table" tableValues="0.10 0.10 0.12 0.61 0.16 0.11 0.77 0.20 0.12 0.65 0.14 0.10 0.10"/>
+      <feFuncB type="table" tableValues="0.10 0.10 0.12 0.58 0.15 0.11 0.73 0.19 0.12 0.62 0.14 0.10 0.10"/>
+    </feComponentTransfer>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" stitchTiles="stitch" result="grainNoise"/>
+    <feColorMatrix in="grainNoise" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.5 0 0 0 -0.16" result="grain"/>
+    <feComposite in="grain" in2="veins" operator="over"/>
+  </filter>
+  <rect width="420" height="420" filter="url(#marble)"/>
+</svg>

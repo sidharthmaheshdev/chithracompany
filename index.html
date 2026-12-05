@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>(function(d,n){d.classList.add('js');/* slower phones get a lighter version of the desk scene (see ".lite" in style.css) */if((n.deviceMemory&&n.deviceMemory<=3)||/Android [4-9][.;]/.test(n.userAgent)||(n.connection&&n.connection.saveData))d.classList.add('lite')})(document.documentElement,navigator)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e9e1d3">
   <meta name="description" content="Chithracompany — commissioned graphite portraits, made with skill and time.">
   <title>Chithracompany — Art made with skill and time</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -38,7 +38,6 @@
   <main id="top">
     <section class="hero wrap">
       <div class="hero-copy">
-        <p class="eyebrow" data-i18n="hero.eyebrow">A SMALL ART STUDIO · KERALA, INDIA</p>
         <div class="hero-logo" role="img" aria-label="Chithracompany" data-i18n-attr="aria-label:logo.aria" data-fh="541" style="aspect-ratio:1400 / 541">
           <img class="glyph" src="assets/logo-ink/g00.png" alt="" style="--n:0;--r:-0.5deg;--o:0.96;left:0.0%;top:12.385%;width:17.214%">
           <img class="glyph" src="assets/logo-ink/g01.png" alt="" style="--n:1;--r:0.4deg;--o:0.9;left:16.0%;top:2.588%;width:16.5%">
@@ -63,16 +62,15 @@
         <a class="text-link" href="#work" data-i18n="hero.cta">TURN THROUGH OUR WORK <b>↓</b></a>
       </div>
       <figure class="hero-art desk">
-        <img class="smudge smudge-a" src="assets/props/smudge-a.png" alt="" aria-hidden="true">
-        <img class="smudge smudge-c" src="assets/props/smudge-c.png" alt="" aria-hidden="true">
-        <img class="smudge smudge-b" src="assets/props/smudge-b.png" alt="" aria-hidden="true">
+        <picture><source media="(max-width: 900px)" srcset="assets/props/smudge-a.webp" type="image/webp"><img class="smudge smudge-a" src="assets/props/smudge-a.svg" alt="" aria-hidden="true" decoding="async"></picture>
+        <picture><source media="(max-width: 900px)" srcset="assets/props/smudge-c.webp" type="image/webp"><img class="smudge smudge-c" src="assets/props/smudge-c.svg" alt="" aria-hidden="true" decoding="async"></picture>
+        <picture><source media="(max-width: 900px)" srcset="assets/props/smudge-b.webp" type="image/webp"><img class="smudge smudge-b" src="assets/props/smudge-b.svg" alt="" aria-hidden="true" decoding="async"></picture>
         <div class="sheet">
           <div class="sheet-window"><img class="portrait" src="assets/portrait-04.jpg" alt="Graphite pencil portrait of a smiling woman with long straight hair" data-i18n-alt="hero.alt"></div>
           <figcaption><span data-i18n="sheet.plate">PLATE NO. 001</span><span data-i18n="sheet.medium">GRAPHITE ON PAPER</span></figcaption>
-          <img class="smudge smudge-d" src="assets/props/smudge-b.png" alt="" aria-hidden="true">
+          <picture><source media="(max-width: 900px)" srcset="assets/props/smudge-b.webp" type="image/webp"><img class="smudge smudge-d" src="assets/props/smudge-b.svg" alt="" aria-hidden="true" decoding="async"></picture>
         </div>
         <img class="prop prop-pencil" src="assets/props/charcoal-pencil.png" width="1700" height="300" alt="" aria-hidden="true">
-        <span class="pencil-note" data-i18n="hero.note">made by hand ↗</span>
       </figure>
       <div class="hero-index" data-i18n="hero.index">AN INDEPENDENT<br>ART PRACTICE<br><span>ISSUE Nº 01 / 2026</span></div>
     </section>
@@ -86,36 +84,158 @@
     </section>
 
     <section class="work-section wrap" id="work">
+      <div class="desk-light" aria-hidden="true"></div>
       <div class="section-heading">
         <div>
           <p class="eyebrow" data-i18n="work.eyebrow">A FEW THINGS WE HAVE MADE</p>
-          <h2 class="ink-heading"><img data-ink="portfolio" src="assets/ink-text/portfolio-title.png" width="1027" height="180" style="width:8.5583em" alt="The portrait files."></h2>
+          <h2 class="ink-heading"><img loading="lazy" decoding="async" data-ink="portfolio" src="assets/ink-text/portfolio-title.png" width="1027" height="180" style="width:8.5583em" alt="The portrait files."></h2>
         </div>
         <p class="section-aside" data-i18n="work.aside">A collection of commissioned <br>graphite portraits.</p>
       </div>
 
-      <div class="gallery">
-        <button class="artwork artwork-tall" data-full="assets/portrait-01.jpg" data-title="Portrait study 001" aria-label="Enlarge portrait study 001" data-n="001" data-i18n-attr="aria-label:art.enlarge;data-title:art.title">
-          <span class="art-number" data-i18n="art.no">NO. 001</span>
-          <img src="assets/portrait-01.jpg" alt="Graphite portrait study of a smiling man" data-i18n-alt="art.alt1">
-          <span class="art-caption"><b data-i18n="art.title">Portrait study 001</b><small data-i18n="art.med26">GRAPHITE · 2026</small></span>
-        </button>
-        <button class="artwork artwork-offset" data-full="assets/portrait-02.jpg" data-title="Portrait study 002" aria-label="Enlarge portrait study 002" data-n="002" data-i18n-attr="aria-label:art.enlarge;data-title:art.title">
-          <span class="art-number" data-i18n="art.no">NO. 002</span>
-          <img src="assets/portrait-02.jpg" alt="Graphite portrait of a smiling woman with curly hair" data-i18n-alt="art.alt2">
-          <span class="art-caption"><b data-i18n="art.title">Portrait study 002</b><small data-i18n="art.med26">GRAPHITE · 2026</small></span>
-        </button>
-        <button class="artwork artwork-framed" data-full="assets/portrait-03.jpg" data-title="Portrait study 003" aria-label="Enlarge portrait study 003" data-n="003" data-i18n-attr="aria-label:art.enlarge;data-title:art.title">
-          <span class="art-number" data-i18n="art.no">NO. 003</span>
-          <img src="assets/portrait-03.jpg" alt="Framed graphite portrait of a woman" data-i18n-alt="art.alt3">
-          <span class="art-caption"><b data-i18n="art.title">Portrait study 003</b><small data-i18n="art.medframed">GRAPHITE · FRAMED</small></span>
-        </button>
-        <button class="artwork artwork-last" data-full="assets/portrait-04.jpg" data-title="Portrait study 004" aria-label="Enlarge portrait study 004" data-n="004" data-i18n-attr="aria-label:art.enlarge;data-title:art.title">
-          <span class="art-number" data-i18n="art.no">NO. 004</span>
-          <img src="assets/portrait-04.jpg" alt="Graphite portrait of a woman with long straight hair" data-i18n-alt="art.alt4">
-          <span class="art-caption"><b data-i18n="art.title">Portrait study 004</b><small data-i18n="art.med26">GRAPHITE · 2026</small></span>
-        </button>
+      <!-- The archive: ring binders on the desk, in 3D. Some stand at the back, some lie in a pile; the fat
+           kraft one in front holds all the drawings. Each binder is a box of faces (.f) sized by --w (across),
+           --d (front to back) and --h (height off the desk); see "The archive" in style.css. -->
+      <div class="archive" id="archive">
+        <div class="archive-fit">
+          <div class="desk-plane">
+            <!-- the working mess around the files: loose sheets, a note, pens and pencils (decorative) -->
+            <div class="clutter" aria-hidden="true">
+              <div class="loose" style="--x:770px;--y:318px;--w:214px;--d:292px;--rz:-9deg;--z:.15px"></div>
+              <div class="loose loose-sketch" style="--x:812px;--y:300px;--w:214px;--d:292px;--rz:11deg;--z:.3px">
+                <img loading="lazy" decoding="async" src="assets/portrait-02.jpg" alt="">
+                <span class="hand" style="left:12%;bottom:21%">study — light from the left</span>
+              </div>
+              <div class="loose loose-notes" style="--x:330px;--y:6px;--w:196px;--d:268px;--rz:-13deg;--z:.15px">
+                <span class="hand">to do —</span>
+                <span class="hand">frame Nº 003</span>
+                <span class="hand">order 6B + 8B</span>
+                <span class="hand"><s>post 002</s></span>
+                <span class="hand">reply: new commission</span>
+              </div>
+              <div class="loose" style="--x:150px;--y:478px;--w:200px;--d:120px;--rz:5deg;--z:.15px"></div>
+              <div class="sticky" style="--x:314px;--y:486px;--rz:-7deg"><span class="hand">6B + eraser!</span></div>
+              <img loading="lazy" decoding="async" class="tool tool-baked" src="assets/props/charcoal-pencil.png" alt="" style="--x:776px;--y:538px;--w:300px;--rz:-21deg">
+              <i class="tool-shadow" style="--x:120px;--y:548px;--w:250px;--rz:9deg;--ar:680/40"></i>
+              <img loading="lazy" decoding="async" class="tool" src="assets/props/pencil-yellow.svg" alt="" style="--x:120px;--y:548px;--w:250px;--rz:9deg">
+              <i class="tool-shadow" style="--x:900px;--y:300px;--w:210px;--rz:68deg;--ar:640/56"></i>
+              <img loading="lazy" decoding="async" class="tool" src="assets/props/pen-black.svg" alt="" style="--x:900px;--y:300px;--w:210px;--rz:68deg">
+              <i class="tool-shadow" style="--x:356px;--y:170px;--w:200px;--rz:-38deg;--ar:640/56"></i>
+              <img loading="lazy" decoding="async" class="tool" src="assets/props/pen-black.svg" alt="" style="--x:356px;--y:170px;--w:200px;--rz:-38deg">
+            </div>
+            <!-- standing at the back, spines facing out -->
+            <div class="binder standing mat-marble" style="--x:590px;--y:20px;--w:70px;--d:230px;--h:300px;--rz:-3deg">
+              <i class="f shadow"></i><i class="f top edge-top"></i><i class="f left board"></i><i class="f right board"></i>
+              <i class="f front spine"><b class="spine-label">2022</b><s class="ring-hole"></s></i>
+            </div>
+            <div class="binder standing mat-cloth" style="--x:664px;--y:18px;--w:58px;--d:230px;--h:300px;--c:#46503a;--rz:-2deg">
+              <i class="f shadow"></i><i class="f top edge-top"></i><i class="f left board"></i><i class="f right board"></i>
+              <i class="f front spine"><b class="spine-label">2023</b><s class="ring-hole"></s></i>
+            </div>
+            <div class="binder standing mat-marble" style="--x:726px;--y:24px;--w:82px;--d:230px;--h:300px;--mo:120px 60px;--rz:1deg">
+              <i class="f shadow"></i><i class="f top edge-top"></i><i class="f left board"></i><i class="f right board"></i>
+              <i class="f front spine"><b class="spine-label">Nº 02</b><s class="ring-hole"></s></i>
+            </div>
+            <div class="binder standing leaning mat-cloth" style="--x:870px;--y:26px;--w:64px;--d:230px;--h:300px;--c:#6a2c24;--rz:1deg;--lean:-11deg">
+              <i class="f shadow"></i><i class="f top edge-top"></i><i class="f left board"></i><i class="f right board"></i>
+              <i class="f front spine"><b class="spine-label">2024</b><s class="ring-hole"></s></i>
+            </div>
+
+            <!-- a pile lying flat on the left -->
+            <div class="binder lying mat-cloth" style="--x:70px;--y:190px;--w:240px;--d:310px;--h:52px;--z:0px;--c:#6a2c24;--rz:-6deg">
+              <i class="f shadow"></i><i class="f top board"></i><i class="f right edge-side"></i>
+              <i class="f front spine spine-front"><b class="spine-label">2021</b><s class="ring-hole"></s></i>
+            </div>
+            <div class="binder lying mat-cloth" style="--x:88px;--y:172px;--w:240px;--d:310px;--h:60px;--z:52px;--c:#2e3a4e;--rz:4deg">
+              <i class="f shadow"></i><i class="f top board"></i><i class="f right edge-side"></i>
+              <i class="f front spine spine-front"><b class="spine-label">Nº 03</b><s class="ring-hole"></s></i>
+            </div>
+            <div class="binder lying mat-marble" style="--x:78px;--y:156px;--w:240px;--d:310px;--h:46px;--z:112px;--rz:-2deg">
+              <i class="f shadow"></i><i class="f top board"></i><i class="f right edge-side"></i>
+              <i class="f front spine spine-front"><b class="spine-label">2020</b><s class="ring-hole"></s></i>
+            </div>
+
+            <!-- the one that holds the drawings: fat with loose, uneven paper (sheets added by script.js) -->
+            <button class="binder lying hero-binder" type="button" style="--x:430px;--y:286px;--w:272px;--d:346px;--h:92px;--c:#a7835a;--rz:-6deg" aria-label="Open the portrait files" data-i18n-attr="aria-label:binder.aria">
+              <i class="f shadow"></i><i class="f front edge-front"></i><i class="f right edge-side"></i>
+              <i class="f left spine"><b class="spine-label" data-i18n="binder.label">THE PORTRAIT FILES</b><s class="ring-hole"></s></i>
+              <i class="f top board cover"><span class="cover-card"><b data-i18n="binder.label">THE PORTRAIT FILES</b><small>Chithracompany · Nº 01</small></span></i>
+            </button>
+          </div>
+        </div>
       </div>
+      <p class="archive-hint" data-i18n="binder.open">TAP THE FILE TO OPEN IT</p>
+
+      <!-- The open binder: pages on two rings, none of them quite straight. Pages are listed top first. -->
+      <dialog class="binder-dialog" id="binderDialog" aria-label="The portrait files" data-i18n-attr="aria-label:binder.label">
+        <button class="binder-close" type="button" aria-label="Close the file" data-i18n-attr="aria-label:binder.close">×</button>
+        <div class="spread" id="spread">
+          <div class="board-in board-in-left"></div>
+          <div class="board-in board-in-right"></div>
+          <div class="mech" aria-hidden="true"></div>
+
+          <div class="page page-title">
+            <div class="pf front">
+              <img class="title-ink" data-ink="portfolio" src="assets/ink-text/portfolio-title.png" width="1027" height="180" style="width:8.5583em" alt="The portrait files.">
+              <span class="title-sub" data-i18n="work.aside">A collection of commissioned <br>graphite portraits.</span>
+              <span class="title-ex">CHITHRACOMPANY · Nº 01</span>
+            </div>
+            <div class="pf back"></div>
+          </div>
+          <div class="page page-art" data-n="001">
+            <div class="pf front">
+              <img loading="lazy" decoding="async" src="assets/portrait-01.jpg" alt="Graphite portrait study of a smiling man" data-i18n-alt="art.alt1">
+              <span class="art-caption"><small data-i18n="art.med26">GRAPHITE · 2026</small></span>
+            </div>
+            <div class="pf back"><img loading="lazy" decoding="async" class="ghost" src="assets/portrait-01.jpg" alt=""></div>
+          </div>
+          <div class="page page-art" data-n="002">
+            <div class="pf front">
+              <img loading="lazy" decoding="async" src="assets/portrait-02.jpg" alt="Graphite portrait of a smiling woman with curly hair" data-i18n-alt="art.alt2">
+              <span class="art-caption"><small data-i18n="art.med26">GRAPHITE · 2026</small></span>
+            </div>
+            <div class="pf back"><img loading="lazy" decoding="async" class="ghost" src="assets/portrait-02.jpg" alt=""></div>
+          </div>
+          <div class="page page-art" data-n="003">
+            <div class="pf front">
+              <img loading="lazy" decoding="async" src="assets/portrait-03.jpg" alt="Framed graphite portrait of a woman" data-i18n-alt="art.alt3">
+              <span class="art-caption"><small data-i18n="art.medframed">GRAPHITE · FRAMED</small></span>
+            </div>
+            <div class="pf back"><img loading="lazy" decoding="async" class="ghost" src="assets/portrait-03.jpg" alt=""></div>
+          </div>
+          <div class="page page-art" data-n="004">
+            <div class="pf front">
+              <img loading="lazy" decoding="async" src="assets/portrait-04.jpg" alt="Graphite portrait of a woman with long straight hair" data-i18n-alt="art.alt4">
+              <span class="art-caption"><small data-i18n="art.med26">GRAPHITE · 2026</small></span>
+            </div>
+            <div class="pf back"><img loading="lazy" decoding="async" class="ghost" src="assets/portrait-04.jpg" alt=""></div>
+          </div>
+          <div class="page page-note">
+            <div class="pf front">
+              <p class="eyebrow" data-i18n="commission.eyebrow">THE NEXT PAGE COULD BE YOURS</p>
+              <a class="button-link" href="#commissions" data-i18n="commission.button">ASK ABOUT A PORTRAIT <span>↗</span></a>
+            </div>
+            <div class="pf back"></div>
+          </div>
+
+          <!-- the rest of the binder's paper: loose sheets and two index dividers, never turned -->
+          <div class="page filler divider" style="--tab:18%;--tabc:#c9b27a"><div class="pf front"></div></div>
+          <div class="page filler"><div class="pf front"></div></div>
+          <div class="page filler ruled"><div class="pf front"></div></div>
+          <div class="page filler divider" style="--tab:42%;--tabc:#9fb0a0"><div class="pf front"></div></div>
+          <div class="page filler"><div class="pf front"></div></div>
+          <div class="page filler"><div class="pf front"></div></div>
+          <div class="page filler ruled"><div class="pf front"></div></div>
+          <div class="page filler"><div class="pf front"></div></div>
+
+          <div class="rings" aria-hidden="true"><i></i><i></i></div>
+        </div>
+        <div class="binder-controls">
+          <button class="binder-btn" type="button" data-dir="-1" aria-label="Previous page" data-i18n-attr="aria-label:binder.prev">←</button>
+          <span class="binder-hint" data-i18n="binder.turn">TAP A PAGE TO TURN IT</span>
+          <button class="binder-btn" type="button" data-dir="1" aria-label="Next page" data-i18n-attr="aria-label:binder.next">→</button>
+        </div>
+      </dialog>
       <p class="gallery-footnote" data-i18n="work.footnote">FOUR STUDIES, EACH DRAWN ONE MARK AT A TIME. <span>↗</span></p>
     </section>
 
@@ -123,7 +243,7 @@
       <div class="wrap about-grid">
         <p class="eyebrow" data-i18n="about.eyebrow">A NOTE FROM THE STUDIO</p>
         <div>
-          <h2 class="ink-heading"><img data-ink="note" style="width:8.3833em" src="assets/heading-note.png" width="1006" height="439" alt="Some things are worth taking time over."></h2>
+          <h2 class="ink-heading"><img loading="lazy" decoding="async" data-ink="note" style="width:8.3833em" src="assets/heading-note.png" width="1006" height="439" alt="Some things are worth taking time over."></h2>
           <p class="about-copy" data-i18n="about.copy">At Chithracompany, we turn familiar faces and meaningful moments into hand-drawn portraits. Every line, shade and detail is made with patience — because the things we keep close deserve that kind of care.</p>
           <span class="signature" data-i18n="about.sig">— the people at chithracompany</span>
         </div>
@@ -134,7 +254,7 @@
     <section class="commission-section wrap" id="commissions">
       <div class="commission-card">
         <p class="eyebrow" data-i18n="commission.eyebrow">THE NEXT PAGE COULD BE YOURS</p>
-        <h2 class="ink-heading ink-center"><img data-ink="commission" src="assets/ink-text/commission-title.png" width="930" height="309" style="width:7.75em" alt="Have someone in mind?"></h2>
+        <h2 class="ink-heading ink-center"><img loading="lazy" decoding="async" data-ink="commission" src="assets/ink-text/commission-title.png" width="930" height="309" style="width:7.75em" alt="Have someone in mind?"></h2>
         <p data-i18n="commission.copy">Tell us the story. Share a photograph. <br>We'll take it from there, one pencil mark at a time.</p>
         <a class="button-link" href="#contact" data-i18n="commission.button">ASK ABOUT A PORTRAIT <span>↗</span></a>
         <span class="card-corner">CC / 001</span>
@@ -145,7 +265,7 @@
   <footer id="contact">
     <div class="wrap footer-main">
       <div>
-        <a class="wordmark footer-wordmark" href="#top" aria-label="Chithracompany home" data-i18n-attr="aria-label:a11y.home"><img src="assets/chithracompany-logo-ink-en.png" alt="Chithracompany" data-logo-img data-i18n-alt="logo.aria"></a>
+        <a class="wordmark footer-wordmark" href="#top" aria-label="Chithracompany home" data-i18n-attr="aria-label:a11y.home"><img loading="lazy" decoding="async" src="assets/chithracompany-logo-ink-en.png" alt="Chithracompany" data-logo-img data-i18n-alt="logo.aria"></a>
         <p data-i18n="footer.tag">Art made with skill and time.<br>Hence, valuable and timeless.</p>
       </div>
       <div class="footer-links">

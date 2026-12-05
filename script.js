@@ -243,3 +243,205 @@ typing = inkType([...document.querySelectorAll(".hero .ink-line")], { start: 650
   window.addEventListener("scroll", update, { passive: true });
   update();
 })();
+
+/* ------------------------------------------------------------------
+   The archive (binders on the desk) and the open binder.
+   - The 3D desk scene is drawn at 1100px wide and scaled to fit (--s).
+   - The kraft binder is stuffed with loose sheets, each a little off true, so it bulges.
+   - Tapping it swings its cover open and opens the binder in a dialog. Pages turn around the rings
+     (tap the right page / swipe left / arrow keys to go on, the left page to go back).
+   - Every page gets its own small imperfections on each visit: it sits slightly off true, and may have
+     a crease, a dog-eared corner or a corner that was bent and flattened again.
+   ------------------------------------------------------------------ */
+(function archive() {
+  const scene = document.querySelector("#archive");
+  const hero = document.querySelector(".hero-binder");
+  const dialog = document.querySelector("#binderDialog");
+  if (!scene || !hero || !dialog) return;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // fit the scene to the column
+  // on narrow screens zoom in on the kraft binder and let the others run off the edges
+  const fit = () => scene.style.setProperty("--s", Math.min(1, scene.clientWidth / (scene.clientWidth < 700 ? 760 : 1100)).toFixed(4));
+  fit();
+  window.addEventListener("resize", fit);
+
+  // the stuffed binder: loose sheets between the boards, none lined up with the next
+  (function stuff() {
+    const cs = getComputedStyle(hero);
+    const w = parseFloat(cs.getPropertyValue("--w")), d = parseFloat(cs.getPropertyValue("--d")), h = parseFloat(cs.getPropertyValue("--h"));
+    const tones = ["#f4efe6", "#efe8db", "#f7f3eb", "#ece4d4", "#f2ecdf", "#e9dfc9"];
+    const N = document.documentElement.classList.contains("lite") ? 12 : 30;   // fewer loose sheets on slower phones
+    for (let i = 0; i < N; i++) {
+      const s = document.createElement("i");
+      s.className = "ppr";
+      s.style.setProperty("--pz", (6 + (i * (h - 12)) / (N - 1)).toFixed(1) + "px");
+      s.style.setProperty("--px", rand(6, 12).toFixed(1) + "px");
+      s.style.setProperty("--py", rand(0, 9).toFixed(1) + "px");
+      s.style.setProperty("--pw", (w - 16 + rand(-4, 20)).toFixed(1) + "px");   // some stick out past the board, some fall short
+      s.style.setProperty("--pd", (d - 12 + rand(-6, 18)).toFixed(1) + "px");
+      s.style.setProperty("--pr", rand(-1.8, 1.8).toFixed(2) + "deg");
+      s.style.setProperty("--pc", pick(tones));
+      hero.appendChild(s);
+    }
+  })();
+
+  // the open binder
+  const spread = dialog.querySelector("#spread");
+  const pages = [...spread.querySelectorAll(".page:not(.filler)")];
+  const fillers = [...spread.querySelectorAll(".page.filler")];
+  const [prevBtn, nextBtn] = [...dialog.querySelectorAll(".binder-btn")];
+  const N = pages.length;
+  let page = 0;
+
+  // small imperfections, different on every visit
+  function roughen(el, { canEar = true, canCrease = true } = {}) {
+    el.style.setProperty("--jx", rand(-7, 7).toFixed(1) + "px");
+    el.style.setProperty("--jy", rand(-7, 7).toFixed(1) + "px");
+    el.style.setProperty("--jr", rand(-1.5, 1.5).toFixed(2) + "deg");
+    el.style.setProperty("--tone", pick(["#f3eee5", "#f1ebdf", "#f5f1e9", "#efe7d8", "#f2ede2"]));
+    el.style.setProperty("--wave", rand(120, 220).toFixed(0) + "deg");
+    if (canCrease && Math.random() < 0.3) {                      // a faint crease, now and then
+      el.style.setProperty("--co", rand(0.3, 0.55).toFixed(2));
+      el.style.setProperty("--ca", (Math.random() < 0.5 ? rand(80, 110) : rand(150, 200)).toFixed(0) + "deg");
+      el.style.setProperty("--cp", rand(22, 78).toFixed(0) + "%");
+    }
+    if (Math.random() < 0.55) {                                  // a corner bent and flattened again
+      el.style.setProperty("--bend", rand(0.04, 0.1).toFixed(2));
+      el.style.setProperty("--bx", pick(["100%", "0%"]));
+      el.style.setProperty("--by", pick(["100%", "0%"]));
+    }
+    if (canEar && Math.random() < 0.4) {                         // a dog-eared corner
+      const corner = pick(["tr", "br"]);
+      const e = rand(6, 11).toFixed(1) + "cqi";
+      el.classList.add("ear-" + corner);
+      el.style.setProperty("--ear", e);
+      el.style.setProperty("--cut", corner === "tr"
+        ? "polygon(0 0, calc(100% - var(--ear)) 0, 100% var(--ear), 100% 100%, 0 100%)"
+        : "polygon(0 0, 100% 0, 100% calc(100% - var(--ear)), calc(100% - var(--ear)) 100%, 0 100%)");
+      el.style.setProperty("--cutb", corner === "tr"
+        ? "polygon(0 var(--ear), var(--ear) 0, 100% 0, 100% 100%, 0 100%)"
+        : "polygon(0 0, 100% 0, 100% 100%, var(--ear) 100%, 0 calc(100% - var(--ear)))");
+      el.querySelectorAll(".pf").forEach((f) => f.insertAdjacentHTML("beforeend", '<i class="ear" aria-hidden="true"><i></i></i>'));
+    }
+  }
+  // pages with a drawing stay clean: no crease across them and no folded corner cutting into the picture
+  pages.forEach((p) => { const art = p.classList.contains("page-art"); roughen(p, { canEar: !art, canCrease: !art }); });
+  fillers.forEach((p) => roughen(p, { canEar: !p.classList.contains("divider") }));
+  fillers.forEach((p, k) => p.style.setProperty("--lz", (0.2 + (fillers.length - k) * 0.06).toFixed(2) + "px"));
+
+  function render(turned) {
+    pages.forEach((p, i) => {
+      const flipped = i < page;
+      p.classList.toggle("flipped", flipped);
+      p.style.setProperty("--lz", (flipped ? 1 + (i + 1) * 0.5 : 1 + (N - i) * 0.5) + "px"); // latest turned page lies on top
+      p.querySelector(".front").inert = i !== page;
+      p.querySelector(".back").inert = i !== page - 1;
+    });
+    if (turned) {
+      turned.classList.add("turning");
+      clearTimeout(turned._t);
+      turned._t = setTimeout(() => turned.classList.remove("turning"), reduced ? 10 : 450);
+    }
+    if (prevBtn) prevBtn.disabled = page === 0;
+    if (nextBtn) nextBtn.disabled = page === N - 1;
+  }
+  function turn(dir) {
+    const next = page + dir;
+    if (next < 0 || next > N - 1) return;                       // the last page stays on the right
+    const moving = pages[dir > 0 ? page : page - 1];
+    page = next;
+    render(moving);
+  }
+
+  let opening = false;
+  function open() {
+    if (opening || dialog.open) return;
+    opening = true;
+    hero.classList.add("opening");                              // the cover swings open on the desk first
+    setTimeout(() => { dialog.showModal(); opening = false; render(); }, reduced ? 0 : 520);
+  }
+  hero.addEventListener("click", open);
+  dialog.addEventListener("close", () => {
+    hero.classList.remove("opening");
+    hero.focus({ preventScroll: true });
+    page = 0; render();                                         // next time it opens at the beginning
+  });
+  dialog.querySelector(".binder-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });  // tapping outside the binder
+
+  let swiped = false, sx = 0, sy = 0;
+  spread.addEventListener("pointerdown", (e) => { sx = e.clientX; sy = e.clientY; swiped = false; });
+  spread.addEventListener("pointerup", (e) => {
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swiped = true; turn(dx < 0 ? 1 : -1); }
+  });
+  spread.addEventListener("click", (e) => {
+    if (swiped) { swiped = false; return; }
+    if (e.target.closest("a, button")) return;
+    const r = spread.getBoundingClientRect();
+    const axis = r.left + r.width / 2;                          // the ring line
+    turn(e.clientX >= axis ? 1 : -1);
+  });
+  dialog.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); turn(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); turn(-1); }
+  });
+  prevBtn && prevBtn.addEventListener("click", () => turn(-1));
+  nextBtn && nextBtn.addEventListener("click", () => turn(1));
+  render();
+})();
+
+/* ------------------------------------------------------------------
+   The lamp: the light for the archive sits around the heading "The portrait files." (upper left, behind the desk).
+   For everything on the desk, work out which way its shadow falls (straight away from the lamp), how long it is
+   (taller things throw longer shadows) and how much the light has faded by the time it gets there.
+   The CSS reads these as custom properties (see "The lamp" in style.css).
+   ------------------------------------------------------------------ */
+(function lamp() {
+  const plane = document.querySelector(".desk-plane");
+  if (!plane) return;
+  const LAMP = { x: 130, y: -340 };     // where the heading sits, in the desk plane's own coordinates (px)
+  const num = (el, name, fallback = 0) => { const v = parseFloat(el.style.getPropertyValue(name)); return Number.isFinite(v) ? v : fallback; };
+
+  plane.querySelectorAll(".binder, .loose, .sticky, .tool-shadow").forEach((el) => {
+    const w = num(el, "--w", el.offsetWidth), d = num(el, "--d", el.offsetHeight), h = num(el, "--h", 0);
+    const cx = num(el, "--x") + w / 2, cy = num(el, "--y") + d / 2;
+    const dx = cx - LAMP.x, dy = cy - LAMP.y, dist = Math.hypot(dx, dy);
+    const ux = dx / dist, uy = dy / dist;                              // unit vector pointing away from the lamp
+    el.style.setProperty("--far", Math.min(1, Math.max(0, (dist - 520) / 620)).toFixed(3));
+
+    if (el.classList.contains("binder")) {
+      // the shadow element turns with the binder (--rz), so express the direction in the binder's own axes
+      const rz = (num(el, "--rz") * Math.PI) / 180;
+      const lx = ux * Math.cos(rz) + uy * Math.sin(rz), ly = -ux * Math.sin(rz) + uy * Math.cos(rz);
+      const len = el.classList.contains("standing") ? h * 0.6 : 14 + h * 0.8;
+      const ox = lx * len, oy = ly * len;
+      el.style.setProperty("--ox", ox.toFixed(1) + "px");
+      el.style.setProperty("--oy", oy.toFixed(1) + "px");
+      el.style.setProperty("--ax", Math.abs(ox).toFixed(1) + "px");
+      el.style.setProperty("--ay", Math.abs(oy).toFixed(1) + "px");
+      el.style.setProperty("--ang", ((Math.atan2(lx, -ly) * 180) / Math.PI).toFixed(1) + "deg");   // CSS gradient angle for that direction
+    } else {
+      const reach = el.classList.contains("tool-shadow") ? 8 : 9;      // thin things: a short offset is enough
+      el.style.setProperty("--bx", (ux * reach).toFixed(1) + "px");
+      el.style.setProperty("--by", (uy * reach).toFixed(1) + "px");
+    }
+  });
+})();
+
+/* The drawings inside the binder are lazy-loaded so they do not slow the first paint.
+   Start fetching them as the desk scrolls near, so they are ready by the time the binder is opened. */
+(function warmBinder() {
+  const scene = document.querySelector("#archive"), dialog = document.querySelector("#binderDialog");
+  if (!scene || !dialog) return;
+  // fetch into the cache; the images in the (still hidden) binder then appear at once when it opens
+  const warm = () => new Set([...dialog.querySelectorAll("img[src]")].map((img) => img.getAttribute("src")).filter(Boolean)).forEach((src) => { new Image().src = src; });
+  if (!("IntersectionObserver" in window)) { warm(); return; }
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); warm(); }
+  }, { rootMargin: "800px 0px" });
+  io.observe(scene);
+})();

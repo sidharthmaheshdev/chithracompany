@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="40" viewBox="0 0 680 40">
+  <!-- A used yellow HB pencil seen from above, point at the right. Three visible facets of the hexagonal body,
+       a crimped brass ferrule and a worn pink eraser at the left; hand-sharpened wood and graphite at the right. -->
+  <defs>
+    <linearGradient id="ferrule" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#8a7a45"/><stop offset=".25" stop-color="#f6ecc0"/><stop offset=".55" stop-color="#b8a35c"/><stop offset="1" stop-color="#5e5026"/>
+    </linearGradient>
+    <linearGradient id="rubber" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#e9a59b"/><stop offset=".3" stop-color="#f3c0b7"/><stop offset="1" stop-color="#a8645c"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#e8c9a0"/><stop offset=".35" stop-color="#f3dcba"/><stop offset="1" stop-color="#b08a5e"/>
+    </linearGradient>
+  </defs>
+  <path d="M10 9 Q4 9 4 14 L4 27 Q4 31 10 31 L42 31 L42 9 Z" fill="url(#rubber)"/>
+  <rect x="42" y="7.5" width="50" height="25" fill="url(#ferrule)"/>
+  <g stroke="#4d411f" stroke-opacity=".55" stroke-width="1.4"><path d="M52 8v24M58 8v24M76 8v24M82 8v24"/></g>
+  <rect x="92" y="8" width="478" height="8" fill="#f4cf45"/>     <!-- lit facet -->
+  <rect x="92" y="16" width="478" height="9" fill="#e2b322"/>    <!-- middle facet -->
+  <rect x="92" y="25" width="478" height="7" fill="#b98a12"/>    <!-- shaded facet -->
+  <rect x="92" y="9.2" width="478" height="1.6" fill="#fff" opacity=".45"/>
+  <text x="130" y="23.4" font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="#5a4208" opacity=".75" letter-spacing="1.5">HB 2  ·  GRAPHITE</text>
+  <!-- the sharpened end: scalloped where the knife cut each facet -->
+  <path d="M570 8 Q582 12 570 16 Q584 20.5 570 25 Q582 28.5 570 32 L640 22.5 L640 17.5 Z" fill="url(#wood)"/>
+  <path d="M634 18.2 L668 20 L634 21.8 Z" fill="#3a3a3c"/>
+  <path d="M634 18.2 L668 20 L634 19.4 Z" fill="#77787b"/>
+</svg>

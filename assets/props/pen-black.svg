@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="56" viewBox="0 0 640 56">
+  <!-- A black fineliner seen from above, lying left to right (tip at the right). Round barrel: lit along the top, dark underneath. -->
+  <defs>
+    <linearGradient id="barrel" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#4a4a4c"/><stop offset=".16" stop-color="#8f9094"/><stop offset=".26" stop-color="#3a3a3c"/>
+      <stop offset=".6" stop-color="#19191a"/><stop offset=".9" stop-color="#0b0b0b"/><stop offset="1" stop-color="#2a2a2b"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#8e8d89"/><stop offset=".22" stop-color="#fbfbf9"/><stop offset=".5" stop-color="#b3b2ae"/><stop offset=".8" stop-color="#63625e"/><stop offset="1" stop-color="#9c9b97"/>
+    </linearGradient>
+    <linearGradient id="grip" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#3c3c3e"/><stop offset=".2" stop-color="#6c6d70"/><stop offset=".35" stop-color="#2a2a2b"/><stop offset="1" stop-color="#0e0e0e"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="12" width="250" height="32" rx="9" fill="url(#barrel)"/>            <!-- cap -->
+  <rect x="252" y="14" width="300" height="28" rx="3" fill="url(#barrel)"/>          <!-- body -->
+  <rect x="252" y="14" width="5" height="28" fill="#000" opacity=".55"/>              <!-- seam where the cap ends -->
+  <rect x="470" y="14.5" width="82" height="27" fill="url(#grip)"/>
+  <g stroke="#000" stroke-opacity=".5" stroke-width="1.6"><path d="M482 15v26M494 15v26M506 15v26M518 15v26M530 15v26M542 15v26"/></g>
+  <path d="M552 16 L596 23 L596 33 L552 40 Z" fill="url(#metal)"/>                   <!-- metal cone -->
+  <path d="M596 25.5 L622 27.2 L622 28.8 L596 30.5 Z" fill="#2b2b2c"/>                <!-- nib -->
+  <rect x="30" y="8" width="190" height="7" rx="3.5" fill="url(#metal)"/>             <!-- pocket clip -->
+  <rect x="30" y="14" width="190" height="2" fill="#000" opacity=".4"/>
+  <rect x="96" y="24" width="70" height="9" rx="1.5" fill="#d8d6cf" opacity=".85"/>   <!-- printed label -->
+  <rect x="102" y="27" width="40" height="1.6" fill="#333"/><rect x="102" y="30" width="26" height="1.2" fill="#333"/>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <!-- Charcoal dust: a loose cloud where a stick was sharpened or tapped over the paper.
+       A soft haze, a fine powder sitting on the paper's tooth, and coarser particles scattered through it.
+       The cloud fades out well inside the canvas, so it never shows a hard edge. -->
+  <defs>
+    <filter id="dust" filterUnits="userSpaceOnUse" x="0" y="0" width="1280" height="720" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="46" result="cloud"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="90" result="outer"/>
+      <!-- haze -->
+      <feComponentTransfer in="cloud" result="haze"><feFuncA type="linear" slope="0.1"/></feComponentTransfer>
+      <!-- clumps: the powder settles unevenly -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="3" seed="29" result="clumpNoise"/>
+      <feColorMatrix in="clumpNoise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.6 0 0 0 -1.15" result="clump"/>
+      <!-- fine powder -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="5" result="powderNoise"/>
+      <feColorMatrix in="powderNoise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 0 0 0 -1.55" result="powderGrain"/>
+      <feComposite in="powderGrain" in2="cloud" operator="arithmetic" k1="1" result="powderEven"/>
+      <feComposite in="powderEven" in2="clump" operator="arithmetic" k1="1.3" k2="0.15" result="powder"/>
+      <!-- coarse particles, also a few drifting further out -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.32" numOctaves="1" seed="17" result="grainNoise"/>
+      <feColorMatrix in="grainNoise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  20 0 0 0 -12.2" result="grains"/>
+      <feComposite in="grains" in2="outer" operator="arithmetic" k1="2" result="particles"/>
+      <feMerge result="all"><feMergeNode in="haze"/><feMergeNode in="powder"/><feMergeNode in="particles"/></feMerge>
+      <feFlood flood-color="#1c1916"/>
+      <feComposite in2="all" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#dust)" fill="#000">
+    <ellipse cx="610" cy="330" rx="200" ry="150"/>
+    <ellipse cx="420" cy="400" rx="140" ry="90" opacity=".75"/>
+    <ellipse cx="830" cy="350" rx="130" ry="95" opacity=".6"/>
+    <ellipse cx="300" cy="330" rx="70" ry="50" opacity=".35"/>
+  </g>
+</svg>

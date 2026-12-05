@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <!-- A charcoal thumbprint. Ridges are concentric loops, warped by noise so no two are alike,
+       broken up by the paper grain, and faded out toward the edge of the pad where it pressed lightest.
+       Everything stays well inside the canvas, so it never shows a hard edge. -->
+  <defs>
+    <radialGradient id="pad" cx=".47" cy=".5" r=".5" fx=".42" fy=".44">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="press" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="800">
+      <ellipse cx="400" cy="410" rx="250" ry="310" fill="url(#pad)"/>
+    </mask>
+    <filter id="ridges" filterUnits="userSpaceOnUse" x="0" y="0" width="800" height="800" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="8" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="34" xChannelSelector="R" yChannelSelector="G" result="warped"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="3" result="grainNoise"/>
+      <feColorMatrix in="grainNoise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.4 0 0 0 -1.1" result="grain"/>
+      <feComposite in="warped" in2="grain" operator="in" result="broken"/>
+      <feGaussianBlur in="broken" stdDeviation="0.7"/>
+    </filter>
+  </defs>
+  <g mask="url(#press)">
+    <g filter="url(#ridges)" fill="none" stroke="#1c1916" stroke-width="5.5" transform="rotate(-8 400 410)">
+      <ellipse cx="400.0" cy="420.0" rx="10.0" ry="13.2"/>
+      <ellipse cx="400.8" cy="418.4" rx="22.5" ry="29.7"/>
+      <ellipse cx="401.6" cy="416.8" rx="35.0" ry="46.2"/>
+      <ellipse cx="402.4" cy="415.2" rx="47.5" ry="62.7"/>
+      <ellipse cx="403.2" cy="413.6" rx="60.0" ry="79.2"/>
+      <ellipse cx="404.0" cy="412.0" rx="72.5" ry="95.7"/>
+      <ellipse cx="404.8" cy="410.4" rx="85.0" ry="112.2"/>
+      <ellipse cx="405.6" cy="408.8" rx="97.5" ry="128.7"/>
+      <ellipse cx="406.4" cy="407.2" rx="110.0" ry="145.2"/>
+      <ellipse cx="407.2" cy="405.6" rx="122.5" ry="161.7"/>
+      <ellipse cx="408.0" cy="404.0" rx="135.0" ry="178.2"/>
+      <ellipse cx="408.8" cy="402.4" rx="147.5" ry="194.7"/>
+      <ellipse cx="409.6" cy="400.8" rx="160.0" ry="211.2"/>
+      <ellipse cx="410.4" cy="399.2" rx="172.5" ry="227.7"/>
+      <ellipse cx="411.2" cy="397.6" rx="185.0" ry="244.2"/>
+      <ellipse cx="412.0" cy="396.0" rx="197.5" ry="260.7"/>
+      <ellipse cx="412.8" cy="394.4" rx="210.0" ry="277.2"/>
+      <ellipse cx="413.6" cy="392.8" rx="222.5" ry="293.7"/>
+      <ellipse cx="414.4" cy="391.2" rx="235.0" ry="310.2"/>    </g>
+  </g>
+</svg>

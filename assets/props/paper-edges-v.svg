@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="320" viewBox="0 0 120 320">
+  <!-- A block of paper seen edge-on: sheet after sheet, some standing proud and catching the light,
+       some set back in shadow. Stretched noise gives each sheet its own shade. Tiles seamlessly. -->
+  <filter id="edges" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.42 0.0035" numOctaves="2" seed="6" stitchTiles="stitch" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="grey"/>
+    <feComponentTransfer in="grey">
+      <feFuncR type="table" tableValues="0.70 0.74 0.62 0.93 0.80 0.96 0.90 0.72 0.95 0.84 0.97 0.66 0.92"/>
+      <feFuncG type="table" tableValues="0.66 0.70 0.58 0.90 0.76 0.93 0.87 0.68 0.92 0.80 0.94 0.62 0.89"/>
+      <feFuncB type="table" tableValues="0.58 0.62 0.50 0.83 0.68 0.86 0.79 0.60 0.85 0.72 0.87 0.54 0.82"/>
+    </feComponentTransfer>
+  </filter>
+  <rect width="120" height="320" filter="url(#edges)"/>
+</svg>
